@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iron Burguer — Apresentação do DAN e do DDR (versão 8.0)</title>
+<style>
+  :root{
+    --ink:#262a30; --muted:#6b7079; --line:#dedad2; --paper:#f6f4ef; --card:#ffffff;
+    --slate:#39434d; --mustard:#f0b429; --red:#c0392b;
+    --gf:#c0392b; --gc:#b8860b; --pr:#2e6da4; --pv:#2e7d55;
+    --e:#dbe8f5; --p:#fbefc9; --s:#dcefdc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#2a2e33}
+  body{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);
+       -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .deck{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}
+  .slide{width:960px;height:540px;position:relative;overflow:hidden;background:var(--paper);
+         padding:46px 56px 30px 62px;flex:none}
+  .slide::before{content:"";position:absolute;left:0;top:0;right:0;height:7px;
+         background:repeating-linear-gradient(90deg,var(--mustard) 0 22px,var(--red) 22px 44px)}
+  .slide::after{content:"";position:absolute;left:0;top:7px;bottom:0;width:7px;background:var(--who,#999)}
+  .gf{--who:var(--gf)} .gc{--who:var(--gc)} .pr{--who:var(--pr)} .pv{--who:var(--pv)}
+
+  .tag{position:absolute;top:22px;right:56px;display:flex;align-items:center;gap:10px;
+       font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+  .badge{width:32px;height:32px;border-radius:50%;background:var(--who);color:#fff;font-size:12px;
+         font-weight:700;display:grid;place-items:center}
+  .kicker{font-size:12px;color:var(--muted);margin-bottom:4px}
+  h1{font-size:32px;line-height:1.12;color:var(--red);font-weight:800;margin-bottom:6px;max-width:780px}
+  h1.dark{color:var(--ink)}
+  .lead{font-size:16.5px;color:var(--muted);line-height:1.4;max-width:820px;margin-bottom:16px}
+  .small{font-size:12.5px;color:var(--muted);line-height:1.4}
+  b,strong{font-weight:700}
+  .r{color:var(--red);font-weight:700}
+
+  .grid{display:grid;gap:12px}
+  .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:14px;line-height:1.42}
+  .card h3{font-size:15px;margin-bottom:4px}
+  .card.acc{border-left:4px solid var(--who)}
+  .compact .card{font-size:13px;padding:9px 12px;margin-bottom:7px!important}
+  table.tight td{padding:3px 6px}
+  .pill{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:10px;background:#ece8df;color:var(--ink);margin:1px 2px 1px 0}
+  .pe{background:var(--e)} .pp{background:var(--p)} .ps{background:var(--s)}
+
+  table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.32}
+  th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);
+     border-bottom:2px solid var(--ink);padding:5px 6px}
+  td{border-bottom:1px solid var(--line);padding:5px 6px;vertical-align:top}
+  td.code{font-weight:700;white-space:nowrap}
+  tr.fase td{background:#ece8df;font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;padding:3px 6px}
+
+  .split{display:grid;grid-template-columns:430px 1fr;gap:26px;height:100%}
+  .imgbox{background:#fff;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .imgbox img{max-width:100%;max-height:100%;display:block}
+
+  .flow{display:flex;align-items:stretch;gap:0;margin:8px 0 14px}
+  .step{flex:1;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 10px;font-size:12.5px;line-height:1.38;position:relative}
+  .step .n{font-size:22px;font-weight:800;color:var(--mustard)}
+  .step h4{font-size:14px;margin:2px 0 4px}
+  .arrow{width:18px;display:grid;place-items:center;color:var(--muted);font-weight:700}
+
+  .big{font-size:34px;font-weight:800;color:var(--red);line-height:1}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+  .stat .l{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.3}
+
+  /* capa e encerramento */
+  .cover{background:var(--slate);color:#fff;padding:40px 46px 34px 46px}
+  .cover::after{display:none}
+  .cover .inst{font-size:12.5px;color:#c9ced4;line-height:1.5}
+  .cover .title{font-size:88px;font-weight:800;color:var(--mustard);line-height:.95;margin:34px 0 14px}
+  .cover .sub{font-size:20px;font-weight:700}
+  .cover .sub2{font-size:13.5px;color:#c9ced4;margin-top:6px}
+  .team{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;font-size:13px;position:absolute;left:46px;bottom:34px}
+  .team div{display:flex;align-items:center;gap:10px}
+  .team .badge{width:28px;height:28px;font-size:11px}
+  .senha{position:absolute;right:46px;bottom:34px;border:2px dashed var(--mustard);padding:8px 18px;text-align:center;border-radius:4px}
+  .senha small{display:block;font-size:10.5px;color:#c9ced4}
+  .senha b{font-size:30px;color:var(--mustard)}
+
+  /* modo apresentação na tela */
+  @media screen{
+    body.present .deck{padding:0;gap:0;height:100vh;justify-content:center}
+    body.present .slide{display:none;transform-origin:center center}
+    body.present .slide.active{display:block}
+    .hint{position:fixed;right:12px;bottom:10px;font:12px "Segoe UI",sans-serif;color:#aab;background:#0006;padding:4px 8px;border-radius:4px}
+  }
+  @media print{
+    @page{size:960px 540px;margin:0}
+    html,body{background:none}
+    .deck{display:block;padding:0}
+    .slide{page-break-after:always;break-after:page;display:block!important;transform:none!important}
+    .hint{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- 1 · CAPA -->
+<section class="slide cover gf">
+  <div class="inst">Centro Universitário de Brasília (UniCEUB) · Ciência de Dados e Machine Learning<br>
+  Análise e Projeto de Sistemas (APS) · Prof. Eduardo Castro, MSc.</div>
+  <div class="title">Iron<br>Burguer</div>
+  <div class="sub">Aplicativo de autoatendimento do food truck</div>
+  <div class="sub2">Documento de Análise de Negócio (DAN) e Documento de Definição de Requisitos (DDR) · versão 8.0</div>
+  <div class="team">
+    <div><span class="badge" style="--who:var(--gf)">GF</span>Gabriel Francisco Pires de Assis</div>
+    <div><span class="badge" style="--who:var(--gc)">GC</span>Guilherme Mendes Carlos</div>
+    <div><span class="badge" style="--who:var(--pr)">PR</span>Pedro Rebello Borges de Barros</div>
+    <div><span class="badge" style="--who:var(--pv)">PV</span>Pedro Vargas dos Santos e Silva</div>
+  </div>
+  <div class="senha"><small>Senha</small><b>v8.0</b></div>
+</section>
+
+<!-- 2 · ROTEIRO -->
+<section class="slide gf">
+  <div class="tag">TÓPICOS<span class="badge">GF</span></div>
+  <h1 class="dark">Tópicos</h1>
+  <p class="lead">Primeiro o DAN (o negócio, o problema e a solução), depois o DDR (casos de uso, classes e especificações).</p>
+  <div class="grid g4">
+    <div class="card acc gf"><span class="badge" style="margin-bottom:8px">GF</span><h3>DAN · O negócio e o problema</h3>Empresa, processo atual (As Is), os 15 problemas, a solução geral e o valor para cada parte interessada.<p class="small" style="margin-top:6px">Slides 1 a 7 · itens 1 a 3.2</p></div>
+    <div class="card acc gc"><span class="badge" style="margin-bottom:8px">GC</span><h3>DAN · A solução proposta</h3>Processo To Be, matriz de rastreabilidade, regras de negócio, EAS e usuários.<p class="small" style="margin-top:6px">Slides 8 a 12 · itens 3.3 a 3.8</p></div>
+    <div class="card acc pr"><span class="badge" style="margin-bottom:8px">PR</span><h3>DDR · Casos de uso</h3>Escopo, diagrama de caso de uso, «include» e «extend», priorização MoSCoW e especificação.<p class="small" style="margin-top:6px">Slides 13 a 17 · capítulos 1 a 3 e 7</p></div>
+    <div class="card acc pv"><span class="badge" style="margin-bottom:8px">PV</span><h3>DDR · Classes e sequência</h3>Diagrama de classes, requisitos de dados, mensagens, diagrama de sequência, correções e conclusão.<p class="small" style="margin-top:6px">Slides 18 a 24 · capítulos 4 a 6 e 8</p></div>
+  </div>
+</section>
+
+<!-- 3 · EMPRESA -->
+<section class="slide gf">
+  <div class="tag">DAN · 1.1–1.2<span class="badge">GF</span></div>
+  <h1>A empresa</h1>
+  <p class="lead">Food truck do Zé das Couves em Brasília/DF. Local e horário são divulgados no site; o pedido é feito e pago no caixa.</p>
+  <div class="grid g2" style="grid-template-columns:1fr 1.05fr">
+    <div class="grid" style="gap:8px">
+      <div class="card"><h3>Cardápio combinável</h3>
+        <b>Hambúrguer:</b> carne de peixe, frango ou boi<br><b>Batata:</b> comum ou rústica<br><b>Bebida:</b> suco de caixinha ou refrigerante</div>
+      <div class="card" style="border-left:4px solid var(--red)"><h3>Ponto crítico</h3>Somente <b>2 funcionários</b> para toda a operação. Com a alta demanda, o controle dos pedidos fica comprometido.</div>
+    </div>
+    <div>
+      <div class="imgbox" style="height:120px;padding:10px"><img src="../docs/diagramas/organograma.png" alt="Organograma: Gerência sobre Atendimento, Produção e Divulgação"></div>
+      <table style="margin-top:8px">
+        <tr><td class="code">Gerência</td><td>Relatórios de vendas e pedidos e compra dos ingredientes (o proprietário)</td></tr>
+        <tr><td class="code">Atendimento</td><td>Recebe o pedido, informa o valor e recebe o pagamento</td></tr>
+        <tr><td class="code">Produção</td><td>Verifica ingredientes, confecciona e entrega o pedido</td></tr>
+        <tr><td class="code">Divulgação</td><td>Mantém no site o local e a hora de funcionamento</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · AS IS -->
+<section class="slide gf">
+  <div class="tag">DAN · 2.1–2.2<span class="badge">GF</span></div>
+  <h1>Como funciona hoje (As Is)</h1>
+  <p class="lead">Responsável pelo processo: a <b>Gerência</b>. Stakeholders: Cliente, Atendimento, Produção, Divulgação e Fornecedor.</p>
+  <div class="grid g3">
+    <div class="card"><span class="pill pe">ENTRADA</span><h3 style="margin-top:6px">Sem registro de nada</h3>O cliente busca no site onde o food truck está e pede no caixa. Não há registro de produtos, ingredientes, fornecedores nem clientes.</div>
+    <div class="card"><span class="pill pp">PROCESSAMENTO</span><h3 style="margin-top:6px">Tudo depende do caixa</h3>O valor é verificado à mão, o pedido é anotado sem padrão e o pagamento não fica ligado a ele. A cozinha não tem fila nem situação dos pedidos, e mudar o pedido depois de enviado é inviável.</div>
+    <div class="card"><span class="pill ps">SAÍDA</span><h3 style="margin-top:6px">Sem controle da entrega</h3>A entrega não é registrada: o mesmo pedido chega a ser entregue <b>2 vezes</b>. A gerência não sabe o que foi entregue, o que foi pago nem o fluxo de caixa.</div>
+  </div>
+  <div class="card" style="margin-top:12px;background:#fff8e6"><b>Compras às cegas:</b> a gerência compra ingredientes sem registro do que foi comprado e do que foi consumido.</div>
+</section>
+
+<!-- 5 · PROBLEMAS -->
+<section class="slide gf">
+  <div class="tag">DAN · 2.3<span class="badge">GF</span></div>
+  <div class="kicker">Grande problema</div>
+  <h1 style="font-size:25px">Não ter controle sobre os pedidos realizados, produzidos, entregues e pagos no food truck</h1>
+  <p class="lead" style="margin-bottom:10px">Detalhado em <b>15 problemas específicos</b>, seguindo entrada, processamento e saída.</p>
+  <div class="grid g3" style="gap:10px">
+    <div class="card"><span class="pill pe">ENTRADA</span><table style="margin-top:4px">
+      <tr><td class="code r">P1</td><td>Sem informação dos produtos disponíveis</td></tr>
+      <tr><td class="code r">P2</td><td>Sem informação dos ingredientes e fornecedores</td></tr>
+      <tr><td class="code r">P3</td><td>Sem identificação de quem pede e de quem atende</td></tr>
+      <tr><td class="code r">P4</td><td>Sem local e horário no momento do pedido</td></tr></table></div>
+    <div class="card"><span class="pill pp">PROCESSAMENTO</span><table style="margin-top:4px">
+      <tr><td class="code r">P5</td><td>Produção de pedidos errados</td></tr>
+      <tr><td class="code r">P6</td><td>Mudança no pedido é inviável</td></tr>
+      <tr><td class="code r">P7</td><td>Sem controle do pagamento</td></tr>
+      <tr><td class="code r">P8</td><td>Fila de entrega não respeitada</td></tr>
+      <tr><td class="code r">P9</td><td>Entrega não controlada</td></tr>
+      <tr><td class="code r">P10</td><td>Sem controle do estoque</td></tr></table></div>
+    <div class="card"><span class="pill ps">SAÍDA</span><table style="margin-top:4px">
+      <tr><td class="code r">P11</td><td>Cliente sem informação do cardápio e do atendimento</td></tr>
+      <tr><td class="code r">P12</td><td>Cliente sem informação do seu pedido</td></tr>
+      <tr><td class="code r">P13</td><td>Sem informação de pedidos realizados e entregues</td></tr>
+      <tr><td class="code r">P14</td><td>Sem informação dos valores pagos</td></tr>
+      <tr><td class="code r">P15</td><td>Sem informação para comprar ingredientes</td></tr></table></div>
+  </div>
+</section>
+
+<!-- 6 · SOLUÇÃO -->
+<section class="slide gf">
+  <div class="tag">DAN · 3.1<span class="badge">GF</span></div>
+  <div class="kicker">Grande solução</div>
+  <h1 style="font-size:25px">Disponibilizar um aplicativo que permita ao cliente realizar o pedido e à gerência controlar os pedidos realizados, produzidos, entregues e pagos</h1>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>O caixa deixa de intermediar</h3>O próprio cliente consulta o cardápio disponível e o local, <b>registra, paga, acompanha</b> e, antes da produção, <b>cancela</b> o pedido pelo celular.</div>
+    <div class="card"><h3>Os 2 funcionários vão para onde está o erro</h3>Sem o caixa, a equipe se dedica à <b>produção e à entrega</b>, justamente onde a alta demanda provocava os erros.</div>
+    <div class="card"><h3>Produção</h3>Recebe <b>somente pedidos pagos</b>, numa fila ordenada, e registra a entrega de cada um.</div>
+    <div class="card"><h3>Gerência</h3>Mantém os cadastros, registra as compras e tem pedidos, valores pagos, estoque e o <b>fluxo de entrada de caixa</b>.</div>
+  </div>
+</section>
+
+<!-- 7 · VALOR -->
+<section class="slide gf">
+  <div class="tag">DAN · 3.2<span class="badge">GF</span></div>
+  <h1>Valor para as partes interessadas</h1>
+  <p class="lead">O que cada parte interessada ganha com o aplicativo.</p>
+  <div class="grid g3">
+    <div class="card acc gf"><h3>Cliente</h3><p>Pedir de forma simples e rápida, vendo <b>só o que está disponível</b>, podendo cancelar antes da produção e acompanhar o andamento.</p><p class="small" style="margin-top:8px">Para o negócio: mais satisfação, entrega correta e na ordem de chegada.</p></div>
+    <div class="card acc gc"><h3>Produção</h3><p>Ver a fila dos <b>pedidos pagos</b> com a composição de cada um, produzir na ordem certa e entregar <b>uma única vez</b>.</p><p class="small" style="margin-top:8px">Para o negócio: menos pedidos errados, retrabalho e desperdício, mesmo com 2 funcionários.</p></div>
+    <div class="card acc pr"><h3>Gerência</h3><p>Ver pedidos realizados, entregues e cancelados, <b>valores pagos e estoque</b>, e comprar ingredientes na quantidade certa.</p><p class="small" style="margin-top:8px">Para o negócio: mais vendas, controle financeiro e organização.</p></div>
+  </div>
+</section>
+
+<!-- 8 · TO BE -->
+<section class="slide gc">
+  <div class="tag">DAN · 3.3<span class="badge">GC</span></div>
+  <h1>Como vai funcionar (To Be)</h1>
+  <p class="lead">O pedido recebe uma senha e percorre uma sequência fixa de situações (RNG24).</p>
+  <div class="flow">
+    <div class="step"><div class="n">1</div><h4>Recebido</h4>Cliente monta o pedido só com produtos disponíveis; sistema calcula o valor e gera a senha.</div><div class="arrow">›</div>
+    <div class="step"><div class="n">2</div><h4>Pago</h4>Cartão ou PIX autorizado pela operadora: entra no fim da fila, baixa o estoque e emite o comprovante.</div><div class="arrow">›</div>
+    <div class="step"><div class="n">3</div><h4>Em Produção</h4>Produção segue a ordem de confirmação do pagamento.</div><div class="arrow">›</div>
+    <div class="step"><div class="n">4</div><h4>Pronto</h4>O cliente é notificado para retirar.</div><div class="arrow">›</div>
+    <div class="step"><div class="n">5</div><h4>Entregue</h4>Conferido pela senha e entregue <b>uma única vez</b>.</div>
+  </div>
+  <div class="grid g2">
+    <div class="card" style="border-left:4px solid var(--red)"><h3>Cancelado</h3>Só em <b>Recebido</b> ou <b>Pago</b>, pelo próprio cliente. Não há reembolso (RNG21); se estava pago, os ingredientes voltam ao estoque (RNG22).</div>
+    <div class="card"><h3>Sem alteração de pedido</h3>Para mudar o lanche, o cliente cancela e registra um novo (RNG16). A gerência registra as compras, que repõem o estoque.</div>
+  </div>
+</section>
+
+<!-- 9 · MATRIZ -->
+<section class="slide gc">
+  <div class="tag">DAN · 3.4–3.5<span class="badge">GC</span></div>
+  <h1>Objetivos específicos e matriz de rastreabilidade</h1>
+  <p class="lead" style="margin-bottom:6px">Cada problema tem uma solução específica e as funcionalidades que a implementam.</p>
+  <table class="tight" style="font-size:11px">
+    <tr><th>Problema</th><th>Solução específica</th><th>Funcionalidades</th></tr>
+    <tr class="fase"><td colspan="3">Entrada</td></tr>
+    <tr><td><b>P1</b> Produtos disponíveis</td><td><b>S1</b> Obter dados dos produtos</td><td>F1 Cadastrar produto</td></tr>
+    <tr><td><b>P2</b> Ingredientes e fornecedores</td><td><b>S2</b> Obter dados de ingredientes e fornecedores</td><td>F2 Cadastrar ingrediente · F3 Cadastrar fornecedor</td></tr>
+    <tr><td><b>P3</b> Quem pede e quem atende</td><td><b>S3</b> Identificar os usuários</td><td>F4 Cadastrar cliente · F5 Cadastrar funcionário · F6 Efetuar login</td></tr>
+    <tr><td><b>P4</b> Local e horário</td><td><b>S4</b> Obter local e horário</td><td>F7 Cadastrar local e horário de atendimento</td></tr>
+    <tr class="fase"><td colspan="3">Processamento</td></tr>
+    <tr><td><b>P5</b> Pedidos errados</td><td><b>S5</b> Cliente faz o próprio pedido</td><td>F8 Registrar pedido · F9 Verificar disponibilidade · F10 Calcular valor</td></tr>
+    <tr><td><b>P6</b> Mudança inviável</td><td><b>S6</b> Desfazer antes da produção</td><td>F11 Cancelar pedido</td></tr>
+    <tr><td><b>P7</b> Pagamento</td><td><b>S7</b> Controlar o pagamento</td><td>F12 Registrar pagamento</td></tr>
+    <tr><td><b>P8</b> Fila</td><td><b>S8</b> Controlar fila e situação</td><td>F13 Controlar fila de produção · F14 Atualizar situação do pedido</td></tr>
+    <tr><td><b>P9</b> Entrega</td><td><b>S9</b> Controlar a entrega</td><td>F15 Registrar entrega do pedido</td></tr>
+    <tr><td><b>P10</b> Estoque</td><td><b>S10</b> Controlar o estoque</td><td>F16 Registrar compra · F17 Baixar estoque · F18 Repor estoque</td></tr>
+    <tr class="fase"><td colspan="3">Saída</td></tr>
+    <tr><td><b>P11</b> Cardápio e atendimento</td><td><b>S11</b> Informar cardápio e atendimento</td><td>F19 Consultar cardápio · F20 Consultar local e horário</td></tr>
+    <tr><td><b>P12</b> Informação do pedido</td><td><b>S12</b> Informar o cliente do pedido</td><td>F21 Acompanhar situação · F22 Emitir comprovante · F23 Notificar cliente</td></tr>
+    <tr><td><b>P13–P15</b> Informações gerenciais</td><td><b>S13–S15</b> Pedidos, valores pagos e compras</td><td>F24 Relatório de pedidos e entregas · F25 Fluxo de caixa · F26 Estoque</td></tr>
+  </table>
+</section>
+
+<!-- 10 · REGRAS -->
+<section class="slide gc">
+  <div class="tag">DAN · 3.4 e 3.8<span class="badge">GC</span></div>
+  <h1>Regras de negócio</h1>
+  <p class="lead">São <b>36 regras</b> (RNG01 a RNG36), consolidadas na seção 3.8 e citadas uma a uma nas especificações de caso de uso do DDR.</p>
+  <div class="grid g2" style="gap:10px">
+    <div class="card"><h3>Pedido e pagamento</h3>
+      <b>RNG12</b> Cada lanche: 1 hambúrguer + 1 batata, bebida opcional<br>
+      <b>RNG13</b> Só produtos ativos e com ingredientes em estoque<br>
+      <b>RNG19</b> Pagamento por cartão ou PIX, autorizado pela operadora<br>
+      <b>RNG20</b> Só entra na fila depois do pagamento confirmado</div>
+    <div class="card"><h3>Produção e entrega</h3>
+      <b>RNG23</b> Produção na ordem de confirmação do pagamento<br>
+      <b>RNG24</b> Recebido → Pago → Em Produção → Pronto → Entregue<br>
+      <b>RNG25</b> Só entrega pedido Pronto<br>
+      <b>RNG26</b> Cada pedido é entregue uma única vez</div>
+    <div class="card" style="grid-column:1/3;background:#fff8e6;border-left:4px solid var(--mustard)"><h3>Regras definidas em sala</h3>
+      <b>RNG16</b> O aplicativo <b>não oferece alteração</b> de pedido: cancela-se e registra-se um novo.
+      &nbsp;·&nbsp; <b>RNG21</b> O cancelamento <b>não gera reembolso</b>: o valor pago fica com a empresa.
+      &nbsp;·&nbsp; <b>RNG35</b> Os cancelados aparecem <b>em linha própria</b> no relatório de fluxo de caixa.</div>
+  </div>
+</section>
+
+<!-- 11 · EAS -->
+<section class="slide gc">
+  <div class="tag">DAN · 3.6<span class="badge">GC</span></div>
+  <div class="split" style="grid-template-columns:1fr 290px">
+    <div class="imgbox" style="height:470px;margin-top:-10px;padding:8px"><img src="../docs/diagramas/eas.png" alt="Estrutura Analítica do Software com as 26 funcionalidades"></div>
+    <div style="padding-top:20px">
+      <h1>Estrutura Analítica do Software</h1>
+      <p class="lead">As 26 funcionalidades organizadas como sistema de informação. É a base do diagrama de caso de uso do DDR.</p>
+      <div class="card" style="margin-bottom:8px"><span class="pill pe">ENTRADA</span> F1–F7<br>Os cadastros e o login</div>
+      <div class="card" style="margin-bottom:8px"><span class="pill pp">PROCESSAMENTO</span> F8–F18<br>Os registros e as atualizações</div>
+      <div class="card"><span class="pill ps">SAÍDA</span> F19–F26<br>As informações geradas</div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · USUÁRIOS -->
+<section class="slide gc">
+  <div class="tag">DAN · 3.7<span class="badge">GC</span></div>
+  <h1>Usuários e funcionalidades</h1>
+  <p class="lead">Três perfis de usuário. F9, F10, F17, F18, F22 e F23 são executadas pelo próprio aplicativo, dentro de outras funcionalidades.</p>
+  <div class="grid g3">
+    <div class="card acc gf"><h3>Cliente</h3><p class="small" style="margin-bottom:6px">Consulta, registra, paga, cancela e acompanha o próprio pedido.</p>
+      F4 Cadastrar cliente<br>F6 Efetuar login<br>F8 Registrar pedido<br>F11 Cancelar pedido<br>F12 Registrar pagamento<br>F19 Consultar cardápio<br>F20 Consultar local e horário<br>F21 Acompanhar situação</div>
+    <div class="card acc pv"><h3>Produção</h3><p class="small" style="margin-bottom:6px">Produz os pedidos pagos na ordem da fila e registra a entrega.</p>
+      F6 Efetuar login<br>F13 Controlar fila de produção<br>F14 Atualizar situação do pedido<br>F15 Registrar entrega do pedido</div>
+    <div class="card acc pr"><h3>Gerente</h3><p class="small" style="margin-bottom:6px">Cadastros, compras e acompanhamento do negócio.</p>
+      F1 Cadastrar produto · F2 Ingrediente<br>F3 Fornecedor · F5 Funcionário<br>F6 Efetuar login<br>F7 Local e horário de atendimento<br>F16 Registrar compra de ingredientes<br>F24 Relatório de pedidos e entregas<br>F25 Relatório de fluxo de caixa<br>F26 Relatório de estoque</div>
+  </div>
+</section>
+
+<!-- 13 · DDR INTRO -->
+<section class="slide pr">
+  <div class="tag">DDR · 1.1–1.4<span class="badge">PR</span></div>
+  <div class="kicker">Documento de Definição de Requisitos</div>
+  <h1 class="dark">Do negócio aos requisitos</h1>
+  <p class="lead">O DDR organiza os requisitos do DAN para a implementação, os testes e a homologação. A numeração é <b>1:1</b>: a funcionalidade F<i>n</i> é sempre o caso de uso UC<i>n</i>.</p>
+  <div class="grid g2">
+    <div class="card"><h3 style="color:var(--pv)">Dentro do escopo</h3>
+      Cadastros de produto, ingrediente, ficha técnica, fornecedor, cliente, funcionário, local e horário<br>
+      Pedido registrado, pago, cancelado e acompanhado pelo próprio cliente<br>
+      Fila de produção, situação do pedido e entrega<br>
+      Estoque com baixa na venda e reposição na compra<br>
+      Relatórios de pedidos, fluxo de caixa e estoque</div>
+    <div class="card"><h3 style="color:var(--red)">Fora do escopo</h3>
+      Emissão de documento fiscal<br>
+      Alteração de pedido já registrado (RNG16)<br>
+      Reembolso ou estorno no cancelamento (RNG21)<br>
+      Entrega em domicílio e aplicativos de entrega<br>
+      Processamento da transação, feito pela Operadora de Pagamento</div>
+  </div>
+  <p class="small" style="margin-top:10px">Siglas: UC caso de uso · F funcionalidade · P/S problema e solução · RNG regra de negócio · MSG mensagem · FA/FE fluxo alternativo e de exceção.</p>
+</section>
+
+<!-- 14 · DIAGRAMA DE CASO DE USO -->
+<section class="slide pr">
+  <div class="tag">DDR · 2.1–2.3<span class="badge">PR</span></div>
+  <div class="split" style="grid-template-columns:340px 1fr">
+    <div class="imgbox" style="height:478px;margin-top:-14px;padding:6px"><img src="../docs/diagramas/caso_de_uso.png" alt="Diagrama de caso de uso com 26 casos de uso e 5 atores"></div>
+    <div>
+      <h1 class="dark">Diagrama de caso de uso</h1>
+      <p class="lead">Construído a partir da EAS: <b>26 casos de uso</b>, coloridos por fase (entrada, processamento e saída).</p>
+      <table>
+        <tr><th>Ator</th><th>Tipo</th><th>Papel</th></tr>
+        <tr><td class="code">Usuário</td><td>Generalização</td><td>Reúne o que é comum: Efetuar Login (UC06)</td></tr>
+        <tr><td class="code">Cliente</td><td>Primário</td><td>Consulta, registra, paga, acompanha e cancela os pedidos</td></tr>
+        <tr><td class="code">Produção</td><td>Primário</td><td>Fila, situação e entrega do pedido</td></tr>
+        <tr><td class="code">Gerente</td><td>Primário</td><td>Cadastros, compras e relatórios</td></tr>
+        <tr><td class="code">Operadora de Pagamento</td><td>Secundário</td><td>Sistema externo que autoriza cartão e PIX</td></tr>
+      </table>
+      <div class="card" style="margin-top:12px">Não há <b>Atendente</b>: o próprio cliente pede e paga. O <b>Fornecedor</b> não é ator, pois não usa o aplicativo. <b>Funcionário</b> é classe, mas não ator: não tem caso de uso próprio.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · INCLUDE E EXTEND -->
+<section class="slide pr">
+  <div class="tag">DDR · 2.4<span class="badge">PR</span></div>
+  <h1 class="dark">«include» e «extend»</h1>
+  <p class="lead">«include» quando o comportamento faz parte de <b>toda</b> execução; «extend» quando é opcional e depende de uma <b>condição</b>.</p>
+  <div class="grid g2" style="grid-template-columns:1.25fr 1fr">
+    <div class="card"><h3>6 inclusões</h3><table>
+      <tr><td class="code">UC08 Registrar Pedido</td><td>→ UC09 Verificar Disponibilidade</td></tr>
+      <tr><td class="code">UC08 Registrar Pedido</td><td>→ UC10 Calcular Valor</td></tr>
+      <tr><td class="code">UC12 Registrar Pagamento</td><td>→ UC09 Verificar Disponibilidade</td></tr>
+      <tr><td class="code">UC12 Registrar Pagamento</td><td>→ UC17 Baixar Estoque</td></tr>
+      <tr><td class="code">UC12 Registrar Pagamento</td><td>→ UC22 Emitir Comprovante</td></tr>
+      <tr><td class="code">UC19 Consultar Cardápio</td><td>→ UC09 Verificar Disponibilidade</td></tr></table></div>
+    <div class="grid" style="gap:10px">
+      <div class="card"><h3>2 extensões</h3>
+        <b>UC18 Repor Estoque</b> estende <b>UC11 Cancelar Pedido</b><br><span class="small">[pedido pago] — só então os ingredientes tinham sido baixados (RNG22)</span><br><br>
+        <b>UC23 Notificar Cliente</b> estende <b>UC14 Atualizar Situação</b><br><span class="small">[situação = Pronto] — e não ao iniciar a produção (RNG32)</span></div>
+      <div class="card" style="background:#eef3f9">Cancelar (UC11) e Pagar (UC12) <b>não</b> estendem Registrar Pedido: são iniciados depois pelo cliente e dependem dele só como pré-condição.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 · PRIORIZAÇÃO -->
+<section class="slide pr">
+  <div class="tag">DDR · 3.1–3.2<span class="badge">PR</span></div>
+  <h1 class="dark">Dependências e priorização MoSCoW</h1>
+  <p class="lead">Ordem de construção em 5 incrementos. Nenhum caso de uso tem prioridade maior que a dos casos de uso de que depende.</p>
+  <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:8px">
+    <div class="card"><div class="big" style="font-size:26px">1</div><b>Must</b><p class="small">Cadastros e login</p>UC01 · UC02 · UC04 · UC05 · UC06 · UC07</div>
+    <div class="card"><div class="big" style="font-size:26px">2</div><b>Must</b><p class="small">Pedido, pagamento e cardápio</p>UC08 · UC09 · UC10 · UC12 · UC17 · UC19 · UC22</div>
+    <div class="card"><div class="big" style="font-size:26px">3</div><b>Must</b><p class="small">Cancelamento, produção, entrega e relatórios</p>UC11 · UC13 · UC14 · UC15 · UC18 · UC24 · UC25</div>
+    <div class="card"><div class="big" style="font-size:26px">4</div><b>Should</b><p class="small">Controle da operação</p>UC03 · UC16 · UC20 · UC21 · UC23</div>
+    <div class="card"><div class="big" style="font-size:26px">5</div><b>Could</b><p class="small">Versão posterior</p>UC26</div>
+  </div>
+  <div class="grid g3" style="margin-top:12px">
+    <div class="stat"><div class="big">20</div><div class="l"><b>Must have</b>: sem eles o cliente não pede, paga ou cancela, ou a gerência não tem pedidos e caixa</div></div>
+    <div class="stat"><div class="big">5</div><div class="l"><b>Should have</b>: dão controle, mas o aplicativo funciona sem eles</div></div>
+    <div class="stat"><div class="big">1</div><div class="l"><b>Could have</b>: relatório de estoque. Nenhum <i>Won't have</i></div></div>
+  </div>
+</section>
+
+<!-- 17 · ESPECIFICAÇÃO -->
+<section class="slide pr">
+  <div class="tag">DDR · 7<span class="badge">PR</span></div>
+  <h1 class="dark">Especificação de caso de uso — UC11 Cancelar Pedido</h1>
+  <p class="lead" style="margin-bottom:8px">As 26 fichas seguem o formato do caderno de exercícios e fecham a rastreabilidade UC → F → S → P dentro de cada uma.</p>
+  <table style="font-size:12.6px">
+    <tr><td class="code">Funcionalidade · Problema</td><td>F11 Cancelar Pedido (S6) · P6 A mudança no pedido é inviável</td></tr>
+    <tr><td class="code">Ator · Pré-condições</td><td>Cliente · autenticado (UC06) e autor do pedido (UC08)</td></tr>
+    <tr><td class="code">Fluxo principal</td><td>1. Acessa "Meus pedidos" · 2. Sistema lista só os pedidos do cliente (RNG18, RNG31) · 3. Escolhe Cancelar · 4. Sistema verifica a situação (FE1) · 5. Pede confirmação com <b>MSG17</b>, avisando que não há reembolso (RNG21) · 6. Cliente confirma (FA1) · 7. Situação passa a Cancelado e o pedido sai da fila · 8. <b>Ponto de extensão [pedido pago]</b>: executa UC18 Repor Estoque; o valor pago vai em linha própria no fluxo de caixa (RNG35) · 9. Exibe <b>MSG18</b></td></tr>
+    <tr><td class="code">FA1</td><td>Cliente não confirma: a situação é mantida e volta ao passo 2</td></tr>
+    <tr><td class="code">FE1 (RNG17)</td><td>Pedido já em produção: exibe MSG16 com a situação atual e encerra</td></tr>
+    <tr><td class="code">Pós-condições</td><td>Pedido Cancelado, sem reembolso; se estava pago, ingredientes devolvidos ao estoque</td></tr>
+    <tr><td class="code">Regras · Mensagens</td><td>RNG09, RNG17, RNG18, RNG21, RNG31, RNG35 · MSG16, MSG17, MSG18</td></tr>
+    <tr><td class="code">Relacionamentos</td><td>Estendido por UC18 Repor Estoque de Ingredientes, quando pedido pago</td></tr>
+  </table>
+</section>
+
+<!-- 18 · DIAGRAMA DE CLASSES -->
+<section class="slide pv">
+  <div class="tag">DDR · 4.1<span class="badge">PV</span></div>
+  <div class="split compact" style="grid-template-columns:380px 1fr">
+    <div class="imgbox" style="height:478px;margin-top:-14px;padding:6px"><img src="../docs/diagramas/classes.png" alt="Diagrama de classes com 20 classes e 5 enumerações"></div>
+    <div>
+      <h1 class="dark">Diagrama de classes</h1>
+      <p class="lead"><b>20 classes</b> e <b>5 enumerações</b>, com atributos, operações e multiplicidades.</p>
+      <div class="card" style="margin-bottom:8px"><h3>Pedido no centro</h3>Liga o Cliente, o LocalAtendimento, os itens (lanches), o Pagamento, a Entrega e a Notificacao.</div>
+      <div class="card" style="margin-bottom:8px"><h3>Duas hierarquias de pessoas</h3>Usuario → Cliente e Funcionario; Funcionario → Gerente e Producao.</div>
+      <div class="card" style="margin-bottom:8px"><h3>Produto e estoque</h3>Hamburguer, Batata e Bebida especializam Produto; a <b>FichaTecnica</b> (classe de associação) diz quanto de cada Ingrediente vai em cada produto.</div>
+      <div class="card"><h3>Compras</h3>Gerente registra a Compra junto a um Fornecedor; cada ItemCompra repõe um Ingrediente.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 · REGRAS NO MODELO -->
+<section class="slide pv">
+  <div class="tag">DDR · 4.2–4.3<span class="badge">PV</span></div>
+  <h1 class="dark">Como o modelo garante as regras</h1>
+  <p class="lead">As decisões de modelagem respondem diretamente aos problemas e às regras do DAN.</p>
+  <div class="grid g2" style="gap:10px">
+    <div class="card acc"><h3>Pedido 1 — 0..1 Entrega</h3>No máximo uma entrega por pedido: elimina a entrega em duplicidade (P9, RNG26).</div>
+    <div class="card acc"><h3>Pedido 1 — 0..1 Pagamento</h3>Um único pagamento; sem ele o pedido não entra na fila (P7, RNG20). Não é estornado no cancelamento (RNG21).</div>
+    <div class="card acc"><h3>ItemPedido → 1 Hamburguer, 1 Batata, 0..1 Bebida</h3>As multiplicidades são a própria regra do lanche (RNG12). Pedido ◆ ItemPedido é composição.</div>
+    <div class="card acc"><h3>Produto 1..* — 1..* Ingrediente via FichaTecnica</h3>Permite verificar a disponibilidade (RNG13), baixar o estoque no pagamento (RNG28) e repor no cancelamento (RNG22).</div>
+    <div class="card acc"><h3>Enumeração SituacaoPedido</h3>RECEBIDO, PAGO, EM_PRODUCAO, PRONTO, ENTREGUE e CANCELADO: a sequência da RNG24.</div>
+    <div class="card acc"><h3>Cliente 1 — 0..* Pedido</h3>Cada pedido pertence a um único cliente, que só vê e cancela os próprios (RNG18, RNG31).</div>
+  </div>
+</section>
+
+<!-- 20 · DADOS, REGRAS E MENSAGENS -->
+<section class="slide pv">
+  <div class="tag">DDR · 5–6<span class="badge">PV</span></div>
+  <h1 class="dark">Requisitos de dados, regras e mensagens</h1>
+  <p class="lead">O DDR define os campos de cada cadastro e registro e padroniza o que o aplicativo diz ao usuário.</p>
+  <div class="grid g3" style="gap:10px">
+    <div class="card"><h3>Requisitos de dados (cap. 5)</h3>7 cadastros (produto, ficha técnica, ingrediente, fornecedor, cliente, funcionário, local e horário), campos de filtro e de lista, e 7 registros (pedido, item, pagamento, entrega, compra, item da compra, notificação), com tipo, tamanho e obrigatoriedade.</div>
+    <div class="card"><h3>Regras de negócio (6.1)</h3><b>36 regras</b>, as mesmas do DAN, com os casos de uso em que cada uma é aplicada.</div>
+    <div class="card"><h3>Mensagens (6.2)</h3><b>30 mensagens</b> de sucesso, erro, impedimento, confirmação e informação, referenciadas nos fluxos.</div>
+  </div>
+  <table style="margin-top:12px">
+    <tr><th>Código</th><th>Tipo</th><th>Mensagem</th></tr>
+    <tr><td class="code">MSG17</td><td>Confirmação</td><td>Confirma o cancelamento do pedido nº {numero}? O valor pago não será reembolsado.</td></tr>
+    <tr><td class="code">MSG21</td><td>Sucesso</td><td>Pagamento confirmado. Acompanhe o pedido nº {numero}.</td></tr>
+    <tr><td class="code">MSG23</td><td>Impedimento</td><td>Existe pedido anterior na fila: siga a ordem de chegada.</td></tr>
+    <tr><td class="code">MSG24</td><td>Impedimento</td><td>Pedido nº {numero} já foi entregue em {dataHora}.</td></tr>
+  </table>
+</section>
+
+<!-- 21 · SEQUÊNCIA -->
+<section class="slide pv">
+  <div class="tag">DDR · 8<span class="badge">PV</span></div>
+  <div class="split" style="grid-template-columns:1fr 300px">
+    <div class="imgbox" style="height:478px;margin-top:-14px;padding:6px"><img src="../docs/diagramas/seq_uc11.png" alt="Diagrama de sequência do UC11 Cancelar Pedido"></div>
+    <div style="padding-top:10px">
+      <h1 class="dark">Diagramas de sequência</h1>
+      <p class="lead"><b>26 diagramas</b>, um por caso de uso, na notação do caderno de exercícios.</p>
+      <div class="card" style="margin-bottom:8px"><b>«boundary»</b> TelaPedido · <b>«control»</b> ControladorPedido · <b>«entity»</b> Pedido</div>
+      <div class="card" style="margin-bottom:8px">Mensagens numeradas, retornos tracejados e as operações do diagrama de classes (<i>podeCancelar()</i>, <i>cancelar()</i>).</div>
+      <div class="card">Fragmentos <b>opt</b> para o FE1 e para o ponto de extensão [pedido pago], com <b>ref</b> para o UC18.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 · CORREÇÕES -->
+<section class="slide pv">
+  <div class="tag">CORREÇÃO DA 1ª ENTREGA<span class="badge">PV</span></div>
+  <h1 class="dark">O que mudou desde a 1ª entrega</h1>
+  <p class="lead" style="margin-bottom:8px">Os apontamentos do professor e as regras definidas em sala foram aplicados em todo o modelo.</p>
+  <table>
+    <tr><th>Correção do professor</th><th>Tratamento</th></tr>
+    <tr><td>A solução deve ser um aplicativo em que o cliente faz o pedido</td><td>Solução reescrita como autoatendimento; o caixa virou o processo <i>As Is</i></td></tr>
+    <tr><td>Problemas não cobriam toda a situação do enunciado</td><td>Reescritos a partir do enunciado: de <b>9 para 15</b></td></tr>
+    <tr><td>Registro de pedido e de entrega mal organizados na EAS</td><td>Entrada = cadastros, Processamento = registros e atualizações, Saída = informações</td></tr>
+    <tr><td>Falta o ator Cliente; não tem atendente</td><td>Cliente é o ator principal; o Atendente deixou de existir</td></tr>
+    <tr><td>Faltam casos de uso</td><td>De <b>12 para 26</b> casos de uso</td></tr>
+    <tr><td>O «extend» e o «include» estão incorretos</td><td>Refeitos: 6 inclusões e 2 extensões, cada uma justificada</td></tr>
+    <tr><td>Faltam classes no diagrama de classes</td><td>De <b>11 para 20</b> classes e 5 enumerações</td></tr>
+  </table>
+</section>
+
+<!-- 23 · CONCLUSÃO -->
+<section class="slide pv">
+  <div class="tag">CONCLUSÃO<span class="badge">PV</span></div>
+  <h1 class="dark">O que entregamos</h1>
+  <p class="lead">Todo elemento do modelo leva a um problema real do food truck: <b>P → S → F → UC → classe</b>.</p>
+  <div class="grid g4" style="gap:10px">
+    <div class="stat"><div class="big">15</div><div class="l">problemas e 15 soluções específicas</div></div>
+    <div class="stat"><div class="big">26</div><div class="l">funcionalidades e 26 casos de uso (numeração 1:1)</div></div>
+    <div class="stat"><div class="big">5</div><div class="l">atores, com a Operadora de Pagamento como sistema externo</div></div>
+    <div class="stat"><div class="big">20</div><div class="l">classes e 5 enumerações</div></div>
+    <div class="stat"><div class="big">36</div><div class="l">regras de negócio</div></div>
+    <div class="stat"><div class="big">30</div><div class="l">mensagens do software</div></div>
+    <div class="stat"><div class="big">26</div><div class="l">especificações e 26 diagramas de sequência</div></div>
+    <div class="stat"><div class="big">8.0</div><div class="l">versão do DAN (22 páginas) e do DDR (72 páginas)</div></div>
+  </div>
+  <div class="card" style="margin-top:12px"><b>Protótipo navegável</b> em <i>apresentacao/Prototipo_Iron_Burguer.html</i>: simula o fluxo do cliente, da produção e do gerente com as regras e mensagens do DDR.</div>
+</section>
+
+<!-- 24 · OBRIGADO -->
+<section class="slide cover gf">
+  <div class="inst">Iron Burguer · DAN e DDR versão 8.0</div>
+  <div class="title" style="margin-top:70px">Obrigado</div>
+  <div class="sub">Perguntas?</div>
+  <div class="team">
+    <div><span class="badge" style="--who:var(--gf)">GF</span>Gabriel</div>
+    <div><span class="badge" style="--who:var(--gc)">GC</span>Guilherme</div>
+    <div><span class="badge" style="--who:var(--pr)">PR</span>Pedro Rebello</div>
+    <div><span class="badge" style="--who:var(--pv)">PV</span>Pedro Vargas</div>
+  </div>
+  <div class="senha"><small>Pedido</small><b>Entregue</b></div>
+</section>
+
+</div>
+<div class="hint">← → navegar · P alterna lista/apresentação</div>
+<script>
+  // Modo apresentação: um slide por vez, ajustado à janela. A impressão (PDF) mostra todos.
+  const slides=[...document.querySelectorAll('.slide')]; let i=0;
+  const fit=()=>{const s=Math.min(innerWidth/960,innerHeight/540);
+    slides.forEach(el=>el.style.transform=document.body.classList.contains('present')?`scale(${s})`:'');};
+  const show=n=>{i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((el,k)=>el.classList.toggle('active',k===i));fit();};
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' '].includes(e.key)){show(i+1);e.preventDefault();}
+    if(['ArrowLeft','PageUp'].includes(e.key)){show(i-1);e.preventDefault();}
+    if(e.key==='p'||e.key==='P'){document.body.classList.toggle('present');show(i);}
+  });
+  addEventListener('resize',fit);
+  addEventListener('beforeprint',()=>slides.forEach(el=>el.style.transform=''));
+  document.body.classList.add('present'); show(0);
+</script>
+</body>
+</html>

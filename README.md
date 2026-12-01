@@ -17,7 +17,16 @@ cliente quem consulta o cardápio, monta o pedido, paga e acompanha a produção
 | --- | --- |
 | `DAN_Iron_Burguer_v8.pdf` | Documento de Análise de Negócio |
 | `DDR_Iron_Burguer_v8.pdf` | Documento de Definição de Requisitos |
-| [`docs/`](docs) | Versões `.docx` do DAN e do DDR, diagramas em PNG e a apresentação de Design Patterns em HTML |
+| [`apresentacao/`](apresentacao) | Apresentação do DAN e do DDR e protótipo navegável do aplicativo |
+| [`docs/`](docs) | Arquivos editáveis, diagramas, trabalho de Design Patterns e documentos da 1ª entrega |
+
+Conteúdo de `apresentacao/`:
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| `Apresentacao_DAN_DDR_Iron_Burguer.pdf` | Apresentação do trabalho atualizado (02/12/2026), 24 slides |
+| `Apresentacao_DAN_DDR_Iron_Burguer.html` | Fonte da apresentação. No navegador, **setas** passam os slides e **P** alterna entre a lista e o modo apresentação; imprimir em PDF gera o arquivo acima. Usa as imagens de `docs/diagramas/` |
+| `Prototipo_Iron_Burguer.html` | Protótipo navegável do aplicativo, alinhado à versão 8.0: perfis Cliente, Produção e Gerente, com as regras (RNG) e mensagens (MSG) do DDR |
 
 Conteúdo de `docs/`:
 
@@ -25,7 +34,8 @@ Conteúdo de `docs/`:
 | --- | --- |
 | `DAN_Iron_Burguer_v8.docx` e `DDR_Iron_Burguer_v8.docx` | Documentos editáveis |
 | [`diagramas/`](docs/diagramas) | Diagramas em PNG: EAS, casos de uso, classes, organograma e os 26 de sequência |
-| `Design_Patterns_Iron_Burguer.html` | Apresentação do trabalho de Design Patterns (ver abaixo) |
+| [`design_patterns/`](docs/design_patterns) | Trabalho de Design Patterns (ver nota abaixo) |
+| [`entrega01/`](docs/entrega01) | DAN e DDR da 1ª entrega |
 
 ### Documentos
 
@@ -46,62 +56,17 @@ Alternativos*, *Fluxos de Exceção*, *Regras de Negócio*, *Mensagens* e *Relac
 cada ficha fecha a rastreabilidade UC → F → S → P dentro dela mesma.
 
 Números do modelo: 15 problemas, 15 soluções, 26 funcionalidades, 26 casos de uso, 5 atores,
-20 classes, 5 enumerações, 36 regras de negócio e 30 mensagens. A numeração é 1:1 entre funcionalidade e caso de uso — **F*n*** corresponde
-sempre a **UC*n***.
+20 classes, 5 enumerações, 36 regras de negócio e 30 mensagens. A numeração é 1:1 entre
+funcionalidade e caso de uso — **F*n*** corresponde sempre a **UC*n***.
 
----
-
-## Trabalho de Design Patterns
-
-Atividade separada da entrega do DAN e do DDR: pesquisa em grupo sobre categorias e padrões
-de projeto do catálogo GoF, apresentada em **25/11/2026** (cerca de 15 minutos). Os
-exemplos usam o modelo do aplicativo Iron Burguer.
-
-O grupo apresenta **uma categoria, a dos padrões comportamentais, e dois padrões: Command e
-State**. Os dois atacam problemas do enunciado: o estoque de um pedido pago que é cancelado e
-o pedido entregue duas vezes. Atendendo ao pedido do professor, cada padrão traz dois
-**diagramas de classe**: o da **estrutura padrão** (participantes do GoF, com base no quadro
-"Estrutura" do Refactoring.Guru) e o da **implementação** no Iron Burguer, com as mesmas
-classes do código mostrado no slide seguinte. São **14 slides**.
-
-| Arquivo | Conteúdo |
-| --- | --- |
-| `Design_Patterns_Iron_Burguer.pdf` | Apresentação em PDF, 14 slides: para cada padrão, conceito, estrutura padrão, implementação e código |
-| `Design_Patterns_Guia_de_Estudo.pdf` | Divisão da apresentação entre os integrantes, fala sugerida para cada slide, como ler os diagramas UML e perguntas prováveis com respostas |
-| [`docs/diagramas/design_patterns/`](docs/diagramas/design_patterns) | Os 4 diagramas de classe em PNG (`*_estrutura.png` e `*_implementacao.png`) |
-| `docs/Design_Patterns_Iron_Burguer.html` | Versão anterior da apresentação (15 slides, com quatro padrões de duas categorias e sem os diagramas de classe) |
+### Apresentação
 
 | Integrante | Slides |
 | --- | --- |
-| Gabriel | 1 a 4 (abertura, escolha da categoria e conceitos) e 14 (síntese) |
-| Guilherme | 5 a 7 (padrões comportamentais, conceito e estrutura do Command) |
-| Pedro Rebello | 8 e 9 (classes e código do Command no Iron Burguer) |
-| Pedro Vargas | 10 a 13 (State) |
-
-| Padrão | Categoria | Exemplo no Iron Burguer |
-| --- | --- | --- |
-| Command | Comportamental | Baixa de estoque desfeita no cancelamento de pedido pago (UC17, UC18) |
-| State | Comportamental | Situações do pedido e as operações permitidas em cada uma (UC11, UC14, UC15) |
-
---- | --- |
-| `Design_Patterns_Iron_Burguer.pdf` | Apresentação em PDF, 23 slides: para cada padrão, conceito, estrutura padrão, implementação e código |
-| `Design_Patterns_Guia_de_Estudo.pdf` | Divisão da apresentação entre os integrantes, fala sugerida para cada slide, como ler os diagramas UML e perguntas prováveis com respostas |
-| [`docs/diagramas/design_patterns/`](docs/diagramas/design_patterns) | Os 8 diagramas de classe em PNG (`*_estrutura.png` e `*_implementacao.png`) |
-| `docs/Design_Patterns_Iron_Burguer.html` | Versão anterior da apresentação (15 slides, sem os diagramas de classe), com notas do orador: **setas** para navegar, **N** para as notas |
-
-| Integrante | Slides |
-| --- | --- |
-| Gabriel | 1 a 5 (abertura, conceitos e criacionais) e 23 (síntese) |
-| Guilherme | 6 a 13 (Prototype e Singleton) |
-| Pedro Rebello | 14 a 18 (comportamentais e Command) |
-| Pedro Vargas | 19 a 22 (State) |
-
-| Padrão | Categoria | Exemplo no Iron Burguer |
-| --- | --- | --- |
-| Prototype | Criacional | Incluir um produto a partir de outro, com a ficha técnica (UC01, RNG02) |
-| Singleton | Criacional | Fila de produção única para o Cliente e a Produção (UC12, UC13) |
-| Command | Comportamental | Baixa de estoque desfeita no cancelamento de pedido pago (UC17, UC18) |
-| State | Comportamental | Situações do pedido e as operações permitidas em cada uma (UC11, UC14, UC15) |
+| Gabriel | 1 a 7 — DAN: empresa, processo atual, problemas, solução e valor (itens 1 a 3.2) |
+| Guilherme | 8 a 12 — DAN: processo To Be, matriz, regras, EAS e usuários (itens 3.3 a 3.8) |
+| Pedro Rebello | 13 a 17 — DDR: escopo, casos de uso, «include»/«extend», priorização e especificação |
+| Pedro Vargas | 18 a 24 — DDR: classes, dados e mensagens, sequência, correções e conclusão |
 
 ---
 
@@ -133,14 +98,22 @@ Regras definidas em sala e aplicadas em todo o modelo:
 
 | Data | Objeto |
 | --- | --- |
-| 25/11/2026 | Apresentação do trabalho de Design Patterns |
 | 01/12/2026 | Entrega do DAN e do DDR atualizados |
 | 02/12/2026 | Apresentação do trabalho atualizado |
 
 ---
 
+## Outros trabalhos da disciplina
+
+O trabalho de **Design Patterns** (padrões comportamentais Command e State, apresentado em
+25/11/2026) é uma atividade separada deste projeto: apenas usa o Iron Burguer como exemplo.
+O material fica em [`docs/design_patterns/`](docs/design_patterns), com os diagramas em
+[`docs/diagramas/design_patterns/`](docs/diagramas/design_patterns).
+
+---
+
 ## Versões anteriores
 
-- `DAN_Iron_Burguer_Entrega01.docx` e `DDR_Iron_Burguer_Entrega01.docx`: documentos da 1ª entrega.
+- `docs/entrega01/`: DAN e DDR da 1ª entrega.
 - As versões 5.0, 6.0 e 7.0 do DAN e do DDR ficam no histórico do repositório.
 - Branch `review1`: segunda frente de trabalho do grupo.
