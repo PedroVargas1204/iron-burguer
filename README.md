@@ -13,6 +13,9 @@ cliente quem consulta o cardápio, monta o pedido, paga e acompanha a produção
 
 ## Entrega atual — versão 8.0
 
+A versão entregue está marcada na release [`v8.0`](https://github.com/PedroVargas1204/iron-burguer/releases/tag/v8.0), que traz os PDFs do DAN,
+do DDR e da apresentação como anexos.
+
 | Arquivo ou pasta | Conteúdo |
 | --- | --- |
 | `DAN_Iron_Burguer_v8.pdf` | Documento de Análise de Negócio |
@@ -114,6 +117,18 @@ O material fica em [`docs/design_patterns/`](docs/design_patterns), com os diagr
 
 ## Versões anteriores
 
-- `docs/entrega01/`: DAN e DDR da 1ª entrega.
-- As versões 5.0, 6.0 e 7.0 do DAN e do DDR ficam no histórico do repositório.
-- Branch `review1`: segunda frente de trabalho do grupo.
+As versões anteriores ficavam em branches separadas. Em 01/12/2026 essas branches foram
+convertidas em **tags e releases**, que preservam os mesmos commits, e o repositório passou a
+ter somente a branch `main`.
+
+| Release | Conteúdo | Branch de origem |
+| --- | --- | --- |
+| [`v8.0`](https://github.com/PedroVargas1204/iron-burguer/releases/tag/v8.0) | Entrega atual do DAN e do DDR, com a apresentação e o protótipo | `main` (e `v8`, já incorporada) |
+| [`v7.0`](https://github.com/PedroVargas1204/iron-burguer/releases/tag/v7.0) | DAN e DDR v7.0, com as ferramentas de geração dos documentos | `v7` e `entrega-v7` |
+| [`v6.0`](https://github.com/PedroVargas1204/iron-burguer/releases/tag/v6.0) | DAN e DDR v6.0 no modelo da disciplina, com a moldura sd nos diagramas de sequência | `v6` |
+| [`v5.0`](https://github.com/PedroVargas1204/iron-burguer/releases/tag/v5.0) | DAN e DDR v5.0, diagramas e o primeiro protótipo | `entrega-v5` |
+| [`review1`](https://github.com/PedroVargas1204/iron-burguer/releases/tag/review1) | DAN e DDR revisados pela segunda frente de trabalho do grupo | `review1` |
+
+As branches `design-patterns-diagramas` e `apresentacao-design-patterns` já estavam
+incorporadas à `main` e foram removidas sem tag. Os documentos da 1ª entrega ficam em
+[`docs/entrega01/`](docs/entrega01).
